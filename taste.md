@@ -1,6 +1,6 @@
 # Taste
 
-Both agents read this before they make anything.
+Every agent here reads this before it makes anything.
 
 ## Reels I love, and one sentence on why
 

@@ -1,12 +1,12 @@
 # Two AI agents make my reels. I say yes.
 
-A rough guide to how my reels get made. There are two jobs, both done by AI agents: a strategist who writes and an editor who cuts. Smaller specialist agents help them, and two reviewer agents have to pass a file before I see it. I'm an engineer in London, not an editor. The editing runs on my own laptop: Claude Code driving Python, Pillow and ffmpeg.
+A rough guide to how my reels get made. There are two jobs, both done by AI agents: a strategist who writes and an editor who cuts. Smaller specialist agents help them, and two of those are in here too. Two reviewer agents have to pass a file before I see it. I'm an engineer in London, not an editor. The editing runs on my own laptop: Claude Code driving Python, Pillow and ffmpeg.
 
 ## Do it yourself, with Claude
 
-You need two things: [Claude Code](https://code.claude.com/docs/en/setup) on a computer, which takes a paid Claude account, and an AI image generator that lets you put a photo in.
+You need two things: [Claude Code](https://code.claude.com/docs/en/setup) on a computer, which takes a paid Claude account, and an AI image generator that lets you put a photo in, for step 4.
 
-Both agents are files in this folder, and Claude Code can run them: [the strategist](.claude/agents/strategist.md) and [the editor](.claude/agents/editor.md). They're in a hidden folder called `.claude`, so don't worry if you can't see them.
+The agents are files in this folder, and Claude Code can run them. Two make the video: [the strategist](.claude/agents/strategist.md) and [the editor](.claude/agents/editor.md). Two more finish it, if you want them: [the motion designer](.claude/agents/motion-designer.md), for pictures, and [the sound designer](.claude/agents/sound-designer.md). They're in a hidden folder called `.claude`, so don't worry if you can't see them.
 
 **1. Get the folder.** Press the green Code button at the top of this page, then Download ZIP, and open it.
 
@@ -46,7 +46,34 @@ My voice: voice.mp3
 
 It writes the prompts for your image generator, and you bring the pictures back. Then it makes five seconds, next to five seconds of the reel you love, and asks you yes or no. It works in Python and ffmpeg, and tells you if you haven't got them.
 
-**5. Say no, and say why.** It goes into [`taste.md`](taste.md) in your own words, and both agents read that before they try again.
+**5. Pictures and sound, if you want them.** These two work on any video that's already cut, so you can start here with one of your own: do step 1, then open the Terminal in the folder, the way step 3 does it. If you're coming from the editor, type `/exit` first.
+
+Pictures come first. Put two things in the folder: `cut.mp4`, the video (if the editor made it, type its own name instead), and `reel.mp4`, one reel whose pictures and sound you love, screen-recorded with the sound on, the way step 2 does it. Then:
+
+```bash
+claude --agent motion-designer
+```
+
+```text
+The cut: cut.mp4
+What I love: reel.mp4
+```
+
+It puts a picture on the word it's about, and leaves most sentences alone. It'll ask you for what only you have, like a screenshot of the page you're talking about. You see five seconds first. When the whole video is a yes, type `/exit`, and put one more thing in the folder: `sounds`, a folder with a whoosh, a pop and a click in it. YouTube's Audio Library has free ones, in YouTube Studio (you have to be signed in). Then:
+
+```bash
+claude --agent sound-designer
+```
+
+```text
+The cut: [the file that got your yes]
+What I love: reel.mp4
+My sounds: sounds
+```
+
+It only makes a sound when something on the screen moves. It can't hear, so it measures, and you listen on your phone.
+
+**6. Say no, and say why.** It goes into [`taste.md`](taste.md) in your own words, and every agent here reads that before it tries again.
 
 This is the small version. Mine has more agents, and two of them only check.
 
@@ -99,7 +126,7 @@ Not every reel takes every step:
 
 - **A new look.** The Editor cuts the same 3 to 5 seconds in every style it has, and I pick. Then a storyboard with timestamps, a short sample and the full cut.
 - **A template.** The Strategist picks one published reel and writes my words in its shape. I film it, and filming is how I approve the script. There's no style board, because the reel being copied already chose the style.
-- **Stop-motion, like the reel that sent you here.** No filming at all: a cut-out of my face from a photo I sent, moving over paper sets, with a voiceover.
+- **Stop-motion, like some of my reels.** No filming at all: a cut-out of my face from a photo I sent, moving over paper sets, with a voiceover.
 
 All three end the same way. Since 22 December, 2 reviewer agents have to pass that exact file, and 1 pass with 1 fail is a fail. Then it comes to me.
 
